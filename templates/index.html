@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brew & Bloom Café</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">b<span>·</span>b</a><nav><a href="#menu">Our menu</a><a href="#story">Our story</a><a class="nav-cta" href="#menu">Order now ↗</a></nav></header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR LITTLE CORNER OF JOY</p>
+        <h1>Good days<br>start with <em>great coffee.</em></h1>
+        <p class="intro">Slow mornings, warm pastries and coffee made with a little extra love. Find your new favourite below.</p>
+        <a class="primary" href="#menu">Explore the menu <span>↘</span></a>
+        <div class="note"><span class="dot"></span> Freshly brewed · Made with care</div>
+      </div>
+      <div class="hero-art">
+        <div class="sun"></div><div class="cup"><div class="coffee"></div><div class="sleeve">B&B</div><div class="handle"></div></div>
+        <div class="art-caption">A good cup<br>changes everything.</div>
+        <span class="sparkle s1">✳</span><span class="sparkle s2">✦</span>
+      </div>
+    </section>
+    <section class="menu-section" id="menu">
+      <div class="section-head"><div><p class="eyebrow">MADE FRESH, JUST FOR YOU</p><h2>The good stuff.</h2></div><p>Little treats. Big happiness.</p></div>
+      <div class="menu-grid">
+        {% for item in menu %}
+        <article class="menu-card">
+          <div class="food-art art-{{ item.id }}"><span>{{ item.emoji }}</span><small>{{ item.category }}</small></div>
+          <div class="card-body"><div class="card-title"><h3>{{ item.name }}</h3><strong>₹{{ item.price }}</strong></div><p>{{ item.description }}</p>
+            <form action="/order" method="post" class="order-form">
+              <input name="customer" placeholder="Your name" aria-label="Your name" maxlength="80" required>
+              <input type="hidden" name="item_id" value="{{ item.id }}">
+              <select name="quantity" aria-label="Quantity">{% for n in range(1, 4) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select>
+              <button type="submit">Order</button>
+            </form>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="story" id="story"><span class="story-mark">✳</span><div><p class="eyebrow">A NOTE FROM OUR BARISTAS</p><h2>Not just coffee.<br><em>A little daily ritual.</em></h2></div><p>We believe the best moments are the simple ones: a familiar face, a fresh pastry, and a cup made just right. Thanks for making us part of your day.</p></section>
+  </main>
+  <footer><span class="brand">b<span>·</span>b</span><span>BREW & BLOOM CAFÉ</span><a href="/health">Service status ↗</a></footer>
+</body>
+</html>

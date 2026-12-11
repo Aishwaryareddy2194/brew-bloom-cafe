@@ -1,0 +1,15 @@
+[Unit]
+Description=Brew and Bloom Cafe Website
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/brew-bloom
+EnvironmentFile=/etc/brew-bloom/brew-bloom.env
+ExecStart=/opt/brew-bloom/venv/bin/gunicorn --workers 2 --bind 0.0.0.0:8000 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

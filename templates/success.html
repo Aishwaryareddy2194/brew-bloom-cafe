@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order · Brew & Bloom</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="success-page"><main class="success-card">
+  <div class="success-icon">{{ "!" if error else "✓" }}</div>
+  {% if error %}<p class="eyebrow">ONE SMALL THING</p><h1>Let's try that again.</h1><p>{{ error }}</p>
+  {% else %}<p class="eyebrow">THANK YOU, {{ order.customer|upper }}</p><h1>Order received!</h1><p>Your café moment is on its way. Here's your order summary:</p><div class="receipt"><span>{{ order.item }} × {{ order.quantity }}</span><strong>₹{{ order.total }}</strong></div><small>Order #{{ order.id }}</small>{% endif %}
+  <a class="primary" href="/">Back to the café <span>↗</span></a>
+</main></body></html>
